@@ -22,20 +22,35 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/orders', orderRoutes);
 
 // DB Connection
-const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/trendyol-clone';
+const MONGO_URI = process.env.MONGO_URI;
 
-mongoose.connect(MONGO_URI)
-  .then(() => {
-    console.log('Connected to MongoDB');
-    if (process.env.NODE_ENV !== 'production') {
-      app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-      });
+if (!MONGO_URI && process.env.NODE_ENV === 'production') {
+  console.error('CRITICAL: MONGO_URI is not defined in environment variables!');
+}
+
+const connectDB = async () => {
+  try {
+    if (mongoose.connection.readyState === 1) return;
+    
+    await mongoose.connect(MONGO_URI || 'mongodb://localhost:27017/trendyol-clone');
+    console.log('✅ Connected to MongoDB');
+  } catch (err) {
+    console.error('❌ Failed to connect to MongoDB:', err.message);
+    if (err.message.includes('IP address is not on your Atlas cluster\'s IP whitelist')) {
+      console.error('👉 ACTION REQUIRED: Add 0.0.0.0/0 to your MongoDB Atlas Network Access whitelist.');
     }
-  })
-  .catch(err => {
-    console.error('Failed to connect to MongoDB', err);
+  }
+};
+
+// Initiate connection
+connectDB();
+
+// Build listener for local development only
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
   });
+}
 
 module.exports = app;
