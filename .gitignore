@@ -1,0 +1,50 @@
+# dependencies
+node_modules/
+
+# build folders
+dist/
+build/
+.next/
+out/
+
+# env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# cache
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Vercel
+.vercel/
+
+# uploads / temp
+uploads/
+tmp/
+temp/
+
+# coverage
+coverage/
+
+# TypeScript
+*.tsbuildinfo
